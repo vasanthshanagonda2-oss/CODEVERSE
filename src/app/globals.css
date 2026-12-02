@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CODEVERSE DASHBOARD ANIMATIONS */
+
+@keyframes dashboardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressGrow {
+  from {
+    width: 0;
+  }
+}
+
+.dashboard-hero {
+  animation: dashboardEnter 0.7s ease-out both;
+}
+
+.dashboard-stat {
+  animation: dashboardEnter 0.6s ease-out both;
+}
+
+.dashboard-progress {
+  animation: dashboardEnter 0.8s ease-out both;
+}
+
+.feature-card {
+  animation: dashboardEnter 0.7s ease-out both;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.feature-card:nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.progress-fill {
+  animation: progressGrow 1.3s ease-out both;
+}
+
+.feature-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.feature-purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.feature-amber {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.feature-emerald {
+  background: #d1fae5;
+  color: #059669;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-hero,
+  .dashboard-stat,
+  .dashboard-progress,
+  .feature-card,
+  .progress-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* CODEVERSE DASHBOARD ANIMATIONS */
+
+@keyframes dashboardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressGrow {
+  from {
+    width: 0;
+  }
+}
+
+.dashboard-hero {
+  animation: dashboardEnter 0.7s ease-out both;
+}
+
+.dashboard-stat {
+  animation: dashboardEnter 0.6s ease-out both;
+}
+
+.dashboard-progress {
+  animation: dashboardEnter 0.8s ease-out both;
+}
+
+.feature-card {
+  animation: dashboardEnter 0.7s ease-out both;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.feature-card:nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.progress-fill {
+  animation: progressGrow 1.3s ease-out both;
+}
+
+.feature-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.feature-purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.feature-amber {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.feature-emerald {
+  background: #d1fae5;
+  color: #059669;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-hero,
+  .dashboard-stat,
+  .dashboard-progress,
+  .feature-card,
+  .progress-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
