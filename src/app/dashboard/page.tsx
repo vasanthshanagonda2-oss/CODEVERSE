@@ -1,9 +1,10 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import {
   BookOpen,
+  BrainCircuit,
   Code2,
   Trophy,
   Rocket,
@@ -131,6 +132,14 @@ async function DashboardContent() {
       icon: Rocket,
       color: "emerald",
       label: "Build projects",
+    },
+    {
+      title: "AI Coding Tutor",
+      description: "Get friendly, step-by-step help with programming and debugging.",
+      href: "/tutor",
+      icon: BrainCircuit,
+      color: "emerald",
+      label: "Ask your tutor",
     },
   ];
 
@@ -404,3 +413,4 @@ export default function DashboardPage() {
     </Suspense>
   );
 }
+
