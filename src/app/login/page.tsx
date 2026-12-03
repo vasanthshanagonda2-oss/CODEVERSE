@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Suspense } from "react";
 import { signIn } from "../auth-actions";
 
@@ -33,7 +33,7 @@ async function LoginContent({
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-500">New to CODEVERSE? <Link href="/signup" className="font-semibold text-emerald-700">Create an account</Link></p>
-        <Link href="/" className="mt-6 block text-center text-sm text-slate-400 hover:text-emerald-700">← Back to CODEVERSE</Link>
+        
       </section>
     </main>
   );
