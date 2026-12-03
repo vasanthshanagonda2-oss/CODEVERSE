@@ -72,15 +72,15 @@ const lessons = [
       },
       {
         heading: "Understanding strings",
-        text: 'Text enclosed in quotation marks is called a string. For example, "Welcome to CODEVERSE" is a string.',
+        text: 'Text enclosed in quotation marks is called a string. For example, "Welcome to SKILLORA" is a string.',
       },
       {
         heading: "Experiment",
         text: "Try changing the message in the example and observe how the output changes.",
       },
     ],
-    code: 'print("Welcome to CODEVERSE!")\nprint("I am learning Python.")',
-    output: "Welcome to CODEVERSE!\nI am learning Python.",
+    code: 'print("Welcome to SKILLORA!")\nprint("I am learning Python.")',
+    output: "Welcome to SKILLORA!\nI am learning Python.",
     question: "Which function displays output in Python?",
     options: ["show()", "display()", "print()", "write()"],
     answer: 2,
@@ -138,10 +138,10 @@ const lessons = [
 const challenges = [
   {
     title: "Your first message",
-    task: "Write a Python program that prints: Hello, CODEVERSE!",
+    task: "Write a Python program that prints: Hello, SKILLORA!",
     hint: "Use the print() function and put your message inside quotation marks.",
     starter: '# Write your first Python program here',
-    expected: "Hello, CODEVERSE!",
+    expected: "Hello, SKILLORA!",
   },
   {
     title: "Python is ready",
@@ -461,7 +461,7 @@ export default function PythonCourse() {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 md:px-8">
         <Link href="/" className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 font-bold text-white">C</div>
-          <span className="font-extrabold tracking-tight">CODEVERSE</span>
+          <span className="font-extrabold tracking-tight">SKILLORA</span>
         </Link>
         <Link href="/learn" className="text-sm font-semibold text-slate-500 hover:text-emerald-700">
           ← All courses
@@ -785,7 +785,7 @@ export default function PythonCourse() {
             )}
 
             <p className="mt-12 text-center text-xs text-slate-400">
-              CODEVERSE · Learn at your own pace. 🌱
+              SKILLORA · Learn at your own pace. 🌱
             </p>
 
           </div>

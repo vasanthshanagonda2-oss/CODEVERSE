@@ -2,7 +2,7 @@
 import {useState} from "react";
 
 export default function JsonFormatter(){
- const [input,setInput]=useState('{"name":"Codeverse","language":"JavaScript","learning":true}');
+ const [input,setInput]=useState('{"name":"Skillora","language":"JavaScript","learning":true}');
  const [output,setOutput]=useState("");
  const [error,setError]=useState("");
  const [mode,setMode]=useState<"pretty"|"compact">("pretty");

@@ -69,7 +69,7 @@ export default function TutorPage() {
           <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-emerald-700 hover:text-emerald-900">
             <ArrowLeft size={19} /> Dashboard
           </Link>
-          <span className="text-sm font-bold tracking-wider text-emerald-800">CODEVERSE</span>
+          <span className="text-sm font-bold tracking-wider text-emerald-800">SKILLORA</span>
         </header>
 
         <section className="mb-6 rounded-3xl bg-gradient-to-br from-emerald-700 to-teal-800 p-6 text-white shadow-lg sm:p-8">
@@ -94,7 +94,7 @@ export default function TutorPage() {
               <Bot size={22} />
             </div>
             <div>
-              <h2 className="font-bold text-slate-900">Codeverse Tutor</h2>
+              <h2 className="font-bold text-slate-900">Skillora Tutor</h2>
               <p className="text-xs text-emerald-700">Ready to help you learn</p>
             </div>
           </div>

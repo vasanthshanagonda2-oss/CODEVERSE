@@ -144,7 +144,7 @@ export default function AchievementsPage() {
 
         <section className="mt-8 rounded-3xl bg-gradient-to-br from-emerald-800 to-emerald-600 p-8 text-white sm:p-10">
           <p className="text-sm font-semibold tracking-widest text-emerald-100">
-            CODEVERSE · YOUR JOURNEY
+            SKILLORA · YOUR JOURNEY
           </p>
           <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
             Your achievements 🏆
@@ -245,7 +245,7 @@ export default function AchievementsPage() {
         </section>
 
         <footer className="mt-12 pb-6 text-center text-sm text-slate-400">
-          CODEVERSE · Learn. Build. Grow.
+          SKILLORA · Learn. Build. Grow.
         </footer>
       </div>
     </main>

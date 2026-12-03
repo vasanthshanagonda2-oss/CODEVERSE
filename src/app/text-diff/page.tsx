@@ -2,8 +2,8 @@
 import {useState} from "react";
 
 export default function TextDiff(){
- const [left,L]=useState("Hello Codeverse\nLearn programming\nBuild projects");
- const [right,R]=useState("Hello Codeverse\nLearn coding\nBuild projects\nGet hired");
+ const [left,L]=useState("Hello Skillora\nLearn programming\nBuild projects");
+ const [right,R]=useState("Hello Skillora\nLearn coding\nBuild projects\nGet hired");
  const [result,S]=useState<{type:string;text:string}[]>([]);
  const [done,D]=useState(false);
 

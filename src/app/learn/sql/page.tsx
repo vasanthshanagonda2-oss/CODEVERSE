@@ -292,7 +292,7 @@ export default function SQLPage() {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 md:px-8">
         <Link href="/" className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 font-bold text-white">C</div>
-          <span className="font-extrabold tracking-tight">CODEVERSE</span>
+          <span className="font-extrabold tracking-tight">SKILLORA</span>
         </Link>
         <Link href="/learn" className="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
           All courses →

@@ -5,7 +5,7 @@ import {useState} from "react";
 export default function RegexTester(){
  const [pattern,setPattern]=useState("\\b\\w+@\\w+\\.\\w+\\b");
  const [flags,setFlags]=useState("g");
- const [sample,setSample]=useState("Contact us at hello@example.com or support@codeverse.dev");
+ const [sample,setSample]=useState("Contact us at hello@example.com or support@example.com");
  const [error,setError]=useState("");
  const matches:{value:string,index:number}[]=[];
  try{

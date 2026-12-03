@@ -3,7 +3,7 @@ import {useState} from "react";
 
 export default function CodeMinifier(){
  const [language,setLanguage]=useState("html");
- const [input,setInput]=useState("<div>\n  <h1>Hello Codeverse</h1>\n  <p>Start building!</p>\n</div>");
+ const [input,setInput]=useState("<div>\n  <h1>Hello Skillora</h1>\n  <p>Start building!</p>\n</div>");
  const [output,setOutput]=useState("");
  const [error,setError]=useState("");
 

@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 import {useState} from "react";
 
-const initial="# Welcome to Codeverse\n\nWrite **Markdown** and see your preview instantly.\n\n## Getting started\n\n- Write headings\n- Add lists\n- Create `inline code`\n\n```javascript\nfunction hello() {\n  return \"Hello Codeverse!\";\n}\n```\n\n> Keep learning. Keep building.\n";
+const initial="# Welcome to Skillora\n\nWrite **Markdown** and see your preview instantly.\n\n## Getting started\n\n- Write headings\n- Add lists\n- Create `inline code`\n\n```javascript\nfunction hello() {\n  return \"Hello Skillora!\";\n}\n```\n\n> Keep learning. Keep building.\n";
 
 function renderMarkdown(md:string){
  return md.split("\n").map((line,i)=>{
@@ -21,7 +21,7 @@ export default function MarkdownEditor(){
  const [saved,setSaved]=useState(false);
  function save(){try{localStorage.setItem("codeverse_markdown",content);setSaved(true);}catch{setSaved(false);}}
  function load(){try{setContent(localStorage.getItem("codeverse_markdown")||initial);setSaved(false);}catch{}}
- function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:"text/markdown"}));a.download="codeverse-notes.md";a.click();URL.revokeObjectURL(a.href);}
+ function download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:"text/markdown"}));a.download="skillora-notes.md";a.click();URL.revokeObjectURL(a.href);}
  return <main className="min-h-screen bg-[#0b1410] px-4 py-10 text-white sm:px-8"><div className="mx-auto max-w-6xl">
  <a href="/tools" className="text-emerald-400">← Tools Hub</a>
  <p className="mt-9 text-sm font-bold uppercase tracking-widest text-emerald-400">Write and preview</p>

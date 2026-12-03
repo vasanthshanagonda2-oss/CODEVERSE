@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://codeverse.dev'),
-  title: { default: "Codeverse | Learn, Code & Build", template: "%s | Codeverse" },
-  description: "Learn programming, practise coding, build projects and prepare for your software development career with Codeverse.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://codeverse-platform-one.vercel.app'),
+  title: { default: "Skillora | Learn, Code & Build", template: "%s | Skillora" },
+  description: "Learn programming, practise coding, build projects and prepare for your software development career with Skillora.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

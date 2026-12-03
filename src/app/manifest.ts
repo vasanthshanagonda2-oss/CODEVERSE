@@ -1,9 +1,9 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Codeverse - Learn, Build, Grow",
-    short_name: "Codeverse",
+    name: "Skillora - Learn, Build, Grow",
+    short_name: "Skillora",
     description: "Learn programming, practice coding, build projects and grow your developer skills.",
     start_url: "/",
     scope: "/",

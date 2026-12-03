@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {useState} from "react";
 
 const starter=`<!DOCTYPE html>
@@ -11,7 +11,7 @@ button { padding: 12px 20px; border: 0; border-radius: 8px; background: #059669;
 </style>
 </head>
 <body>
-<h1>Hello, Codeverse!</h1>
+<h1>Hello, Skillora!</h1>
 <p>Edit this HTML and see your changes instantly.</p>
 <button onclick="alert('It works!')">Click me</button>
 </body>
@@ -25,7 +25,7 @@ export default function HtmlPreview(){
   const blob=new Blob([code],{type:"text/html"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url;a.download="codeverse-page.html";a.click();
+  a.href=url;a.download="skillora-page.html";a.click();
   URL.revokeObjectURL(url);
  }
  return <main className="min-h-screen bg-[#0b1410] px-4 py-10 text-white sm:px-8">

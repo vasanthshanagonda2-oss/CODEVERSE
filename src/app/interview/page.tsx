@@ -176,7 +176,7 @@ export default function InterviewPage() {
 
         <section className="mt-8 rounded-3xl bg-gradient-to-br from-emerald-950 to-emerald-700 p-8 text-white sm:p-10">
           <p className="text-sm font-bold tracking-widest text-emerald-200">
-            CODEVERSE · INTERVIEW PREPARATION
+            SKILLORA · INTERVIEW PREPARATION
           </p>
           <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
             Prepare with confidence. 🎯
@@ -323,7 +323,7 @@ export default function InterviewPage() {
         </section>
 
         <footer className="mt-12 pb-6 text-center text-sm text-slate-400">
-          CODEVERSE · Learn. Build. Grow.
+          SKILLORA · Learn. Build. Grow.
         </footer>
       </div>
     </main>

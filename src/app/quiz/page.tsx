@@ -21,7 +21,7 @@ function restart(){setIndex(0);setAnswer(null);setScore(0);setFinished(false);}
 return <main className="min-h-screen bg-[#0b1410] px-4 py-12 text-white"><div className="mx-auto max-w-2xl">
 <a href="/playground" className="text-emerald-400">← Playground</a>
 <div className="mt-8 rounded-3xl border border-white/10 bg-[#14221a] p-6 sm:p-10">
-<p className="text-sm font-semibold uppercase tracking-widest text-emerald-400">Codeverse practice</p>
+<p className="text-sm font-semibold uppercase tracking-widest text-emerald-400">Skillora practice</p>
 <h1 className="mt-3 text-3xl font-bold">Coding Quiz</h1>
 {finished?<div className="py-10 text-center"><div className="text-6xl">🏆</div><h2 className="mt-5 text-3xl font-bold">Quiz completed!</h2><p className="mt-3 text-xl text-emerald-300">Your score: {score}/{questions.length}</p><button onClick={restart} className="mt-8 rounded-xl bg-emerald-500 px-6 py-3 font-bold text-black">Try again</button></div>:<>
 <div className="mt-7 flex justify-between text-sm text-slate-400"><span>Question {index+1} of {questions.length}</span><span>Score: {score}</span></div>

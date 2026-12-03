@@ -298,7 +298,7 @@ export default function ChallengesPage() {
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <Link href="/" className="text-2xl font-black tracking-tight text-emerald-700">
-            CODEVERSE<span className="text-slate-400">.</span>
+            SKILLORA<span className="text-slate-400">.</span>
           </Link>
           <Link href="/learn" className="rounded-xl px-4 py-2 text-sm font-semibold hover:bg-emerald-50">
             Learning Centre
@@ -417,7 +417,7 @@ export default function ChallengesPage() {
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-400">
-          CODEVERSE Learning Platform • Challenge progress syncs with your Codeverse account.
+          SKILLORA Learning Platform • Challenge progress syncs with your Skillora account.
         </p>
       </section>
     </main>

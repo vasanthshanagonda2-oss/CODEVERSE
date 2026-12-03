@@ -20,7 +20,7 @@ export default function ContrastChecker(){
  <label className="font-semibold">Text color<div className="mt-2 flex items-center gap-3"><input type="color" value={fg} onChange={e=>setFg(e.target.value)} className="h-12 w-16"/><span className="font-mono text-sm">{fg}</span></div></label>
  <label className="font-semibold">Background color<div className="mt-2 flex items-center gap-3"><input type="color" value={bg} onChange={e=>setBg(e.target.value)} className="h-12 w-16"/><span className="font-mono text-sm">{bg}</span></div></label>
  </div>
- <div className="mt-7 rounded-xl p-8 text-center" style={{color:fg,backgroundColor:bg}}><p className="text-3xl font-bold">Codeverse</p><p className="mt-3">Readable design creates a better experience.</p></div>
+ <div className="mt-7 rounded-xl p-8 text-center" style={{color:fg,backgroundColor:bg}}><p className="text-3xl font-bold">Skillora</p><p className="mt-3">Readable design creates a better experience.</p></div>
  <div className="mt-6 rounded-xl bg-[#0b1410] p-5 text-center"><p className="text-sm text-slate-400">Contrast ratio</p><p className="mt-2 text-4xl font-bold text-emerald-300">{ratio.toFixed(2)}:1</p><p className="mt-2 text-xl font-bold">{score}</p></div>
  <div className="mt-5 grid gap-3 sm:grid-cols-2">
  {[

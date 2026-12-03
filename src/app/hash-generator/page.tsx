@@ -1,9 +1,9 @@
-/* eslint-disable react/no-unescaped-entities */
+﻿/* eslint-disable react/no-unescaped-entities */
 "use client";
 import {useState} from "react";
 
 export default function HashGenerator(){
- const [input,setInput]=useState("Codeverse");
+ const [input,setInput]=useState("Skillora");
  const [algorithm,setAlgorithm]=useState("SHA-256");
  const [output,setOutput]=useState("");
  const [error,setError]=useState("");

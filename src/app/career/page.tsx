@@ -89,7 +89,7 @@ export default function CareerPage() {
 
         <section className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-800 p-8 text-white sm:p-12">
           <p className="text-sm font-semibold tracking-widest text-emerald-300">
-            CODEVERSE · CAREER CENTRE
+            SKILLORA · CAREER CENTRE
           </p>
           <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">
             Turn your programming skills into a career. 🚀
@@ -218,7 +218,7 @@ export default function CareerPage() {
         </section>
 
         <footer className="mt-12 pb-6 text-center text-sm text-slate-400">
-          CODEVERSE · Learn. Build. Grow.
+          SKILLORA · Learn. Build. Grow.
         </footer>
       </div>
     </main>

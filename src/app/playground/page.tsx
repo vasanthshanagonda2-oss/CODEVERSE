@@ -25,16 +25,16 @@ const languages: { id: Language; name: string; ext: string }[] = [
 ];
 
 const starters: Record<Language, string> = {
-  python: 'name = "Developer"\nprint("Hello", name)\nprint("Welcome to Codeverse!")',
-  javascript: 'const name = "Developer";\nconsole.log("Hello", name);\nconsole.log("Welcome to Codeverse!");',
+  python: 'name = "Developer"\nprint("Hello", name)\nprint("Welcome to Skillora!")',
+  javascript: 'const name = "Developer";\nconsole.log("Hello", name);\nconsole.log("Welcome to Skillora!");',
   sql: "CREATE TABLE students (id INTEGER, name TEXT, marks INTEGER);\nINSERT INTO students VALUES (1, 'Alex', 90), (2, 'Sam', 80);\nSELECT * FROM students;",
-  html: '<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { font-family: Arial; padding: 30px; background: #eef8f0; }\nh1 { color: #16834b; }\n</style>\n</head>\n<body>\n<h1>Hello Codeverse!</h1>\n<p>Build your first website.</p>\n</body>\n</html>',
-  c: '#include <stdio.h>\n\nint main() {\n    printf("Hello, Codeverse!\\n");\n    return 0;\n}',
-  cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, Codeverse!" << endl;\n    return 0;\n}',
-  java: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Codeverse!");\n    }\n}',
-  react: 'function App() {\n  return (\n    <div style={{padding: 30, fontFamily: "Arial"}}>\n      <h1>Hello Codeverse!</h1>\n      <p>Welcome to React.</p>\n    </div>\n  );\n}\n\nexport default App;',
+  html: '<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { font-family: Arial; padding: 30px; background: #eef8f0; }\nh1 { color: #16834b; }\n</style>\n</head>\n<body>\n<h1>Hello Skillora!</h1>\n<p>Build your first website.</p>\n</body>\n</html>',
+  c: '#include <stdio.h>\n\nint main() {\n    printf("Hello, Skillora!\\n");\n    return 0;\n}',
+  cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, Skillora!" << endl;\n    return 0;\n}',
+  java: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Skillora!");\n    }\n}',
+  react: 'function App() {\n  return (\n    <div style={{padding: 30, fontFamily: "Arial"}}>\n      <h1>Hello Skillora!</h1>\n      <p>Welcome to React.</p>\n    </div>\n  );\n}\n\nexport default App;',
   git: 'git init\ngit status\ngit add .\ngit commit -m "My first commit"\ngit branch\ngit log',
-  typescript: 'const greeting: string = "Hello Codeverse!";\nconst age: number = 20;\n\nconsole.log(greeting);\nconsole.log("Age:", age);',
+  typescript: 'const greeting: string = "Hello Skillora!";\nconst age: number = 20;\n\nconsole.log(greeting);\nconsole.log("Age:", age);',
   ml: 'import numpy as np\n\n# Simple machine learning data example\nfeatures = np.array([[1], [2], [3], [4], [5]])\nlabels = np.array([2, 4, 6, 8, 10])\n\nprint("Features:")\nprint(features)\nprint("Labels:")\nprint(labels)\nprint("Learning environment ready!")'
 };
 
@@ -42,7 +42,7 @@ const starters: Record<Language, string> = {
 let codeverseJavaReady: Promise<void> | null = null;
 let codeversePgReady: Promise<any> | null = null;
 
-async function getCodeversePostgres() {
+async function getSkilloraPostgres() {
   if (!codeversePgReady) {
     codeversePgReady = (async () => {
       const { PGlite } = await import("@electric-sql/pglite");
@@ -54,7 +54,7 @@ async function getCodeversePostgres() {
 }
 let codeverseJavaCompiledSource: string | null = null;
 
-async function ensureCodeverseJava() {
+async function ensureSkilloraJava() {
   const w = window as any;
 
   if (!w.cheerpjInit) {
@@ -259,7 +259,7 @@ export default function Playground() {
       if (language === "sql") {
         setOutput("Starting PostgreSQL...");
 
-        const db = await getCodeversePostgres();
+        const db = await getSkilloraPostgres();
         const results = await db.exec(code);
 
         const formattedResults = results
@@ -328,7 +328,7 @@ export default function Playground() {
 
         setOutput("Starting Java 21 runtime...");
 
-        await ensureCodeverseJava();
+        await ensureSkilloraJava();
 
         const packageMatch = code.match(/^\s*package\s+([\w.]+)\s*;/m);
         const classMatch = code.match(/\b(?:public\s+)?class\s+([A-Za-z_$][\w$]*)/);
@@ -463,7 +463,7 @@ export default function Playground() {
   return (
     <main className="min-h-screen bg-[#101915] text-slate-200">
       <header className="flex items-center justify-between border-b border-white/10 bg-[#17231d] p-4">
-        <Link href="/" className="font-black tracking-widest text-emerald-400">CODEVERSE</Link>
+        <Link href="/" className="font-black tracking-widest text-emerald-400">SKILLORA</Link>
         <span className="text-xs text-slate-400">UNIVERSAL CODE PLAYGROUND</span>
         <Link href="/" className="text-sm hover:text-emerald-400">? Dashboard</Link>
       </header>
@@ -491,7 +491,7 @@ export default function Playground() {
               setOutput("Ready to run " + item.name); setError("");
               setPreview(false); setSelectedId(null); setProjectName("");
               if (item.id === "java") {
-                void ensureCodeverseJava().catch(e =>
+                void ensureSkilloraJava().catch(e =>
                   setError(e instanceof Error ? e.message : String(e))
                 );
               }
@@ -577,7 +577,7 @@ export default function Playground() {
       </section>
 
       <footer className="border-t border-white/10 p-5 text-center text-xs text-slate-500">
-        CODEVERSE · Learn by building ??
+        SKILLORA · Learn by building
       </footer>
     </main>
   );

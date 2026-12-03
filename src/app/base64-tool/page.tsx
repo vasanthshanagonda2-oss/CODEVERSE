@@ -2,7 +2,7 @@
 import {useState} from "react";
 
 export default function Base64Tool(){
- const [input,setInput]=useState("Welcome to Codeverse!");
+ const [input,setInput]=useState("Welcome to Skillora!");
  const [output,setOutput]=useState("");
  const [error,setError]=useState("");
  const [mode,setMode]=useState<"encode"|"decode">("encode");

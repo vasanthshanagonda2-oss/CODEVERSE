@@ -8,7 +8,7 @@ export const javascript: Course = {
       s: [["The language of the web", "JavaScript makes web pages come alive: menus that open, forms that check themselves, games, maps and chats. Every browser has JavaScript built in, so you need nothing to install."],
           ["console.log", "console.log() prints a message so you can see what your program is doing. Think of it as the program talking to you."],
           ["Run it right here", "Press Run below. The code runs safely inside your browser and the result appears in the output box."]],
-      code: 'console.log("Hello, CODEVERSE!");\nconsole.log("JavaScript is running in my browser");', out: "Hello, CODEVERSE!\nJavaScript is running in my browser",
+      code: 'console.log("Hello, SKILLORA!");\nconsole.log("JavaScript is running in my browser");', out: "Hello, SKILLORA!\nJavaScript is running in my browser",
       q: "Where does JavaScript run for websites?", o: ["Inside the web browser", "Only in the printer", "Only on a phone charger", "Inside the keyboard"], a: 0,
       task: "Change the message to print your own name, then add a second console.log with your favourite hobby." },
     { t: "Variables: let and const", ch: "Getting Started",

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+﻿/* eslint-disable @typescript-eslint/no-unused-vars */
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -154,7 +154,7 @@ async function DashboardContent() {
             className="group flex items-center gap-2 text-2xl font-black tracking-tight text-emerald-700"
           >
             <GraduationCap className="h-8 w-8 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
-            CODEVERSE
+            SKILLORA
           </Link>
 
           <form action={signOut}>
@@ -316,7 +316,7 @@ async function DashboardContent() {
 
           <div className="mb-6">
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-              Explore Codeverse
+              Explore Skillora
             </p>
 
             <h2 className="mt-2 text-2xl font-bold text-slate-900">

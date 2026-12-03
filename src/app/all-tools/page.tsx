@@ -38,7 +38,7 @@ const items=[
   ["Text Case Converter","/text-converter","Transform and format text","Coding"],
   ["CSV JSON Converter","/csv-json-converter","Convert CSV data and JSON","Coding"],
   ["SQL Formatter","/sql-formatter","Format SQL queries","Coding"],
-  ["Data Backup","/data-backup","Export and restore your Codeverse data","Productivity"],
+  ["Data Backup","/data-backup","Export and restore your Skillora data","Productivity"],
   ["My Bookmarks","/bookmarks","Save and organize useful learning resources","Productivity"],
   ["Study Streak","/study-streak","Track daily learning goals and streaks","Productivity"],
   ["JWT Decoder","/jwt-decoder","Decode JWT headers and payloads locally","Coding"],
@@ -56,7 +56,7 @@ const items=[
   ["Salary Calculator","/salary-calculator","Estimate monthly take-home from CTC","Career"],
   ["Invoice Generator","/invoice-generator","Create and print professional invoices","Productivity"],
   ["Challenges","/challenges","Practice coding challenges","Learning"],
-  ["Feedback","/feedback","Share feedback about Codeverse","Productivity"],
+  ["Feedback","/feedback","Share feedback about Skillora","Productivity"],
   ["Glossary","/glossary","Explore programming terminology","Learning"],
   ["Help Center","/help","Find help and troubleshooting guides","Productivity"],
   ["HTML Encoder","/html-encoder","Encode and decode HTML entities","Coding"],
@@ -69,5 +69,5 @@ export default function AllTools(){
  const [q,Q]=useState(""),[category,C]=useState("All");
  const categories=["All","Coding","Learning","Design","Productivity","Career"];
  const filtered=useMemo(()=>items.filter(i=>(category==="All"||i[3]===category)&&i.join(" ").toLowerCase().includes(q.toLowerCase())),[q,category]);
- return <main className="min-h-screen bg-[#0b1410] px-4 py-10 text-white sm:px-8"><div className="mx-auto max-w-6xl"><a href="/tools" className="text-emerald-400">← Tools Hub</a><p className="mt-10 text-sm font-bold uppercase tracking-widest text-emerald-400">Codeverse workspace</p><h1 className="mt-3 text-4xl font-bold">All Developer Tools</h1><p className="mt-3 text-slate-400">Your coding, learning, design and productivity workspace.</p><input value={q} onChange={e=>Q(e.target.value)} placeholder="Search tools..." className="mt-8 w-full rounded-xl border border-white/10 bg-[#14221a] p-4 outline-none focus:border-emerald-400"/><div className="mt-4 flex flex-wrap gap-2">{categories.map(c=><button key={c} onClick={()=>C(c)} className={`rounded-full px-4 py-2 text-sm ${category===c?"bg-emerald-500 text-black":"bg-[#14221a] text-slate-300"}`}>{c}</button>)}</div><p className="mt-6 text-sm text-slate-400">{filtered.length} tools available</p><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(i=><a key={i[1]} href={i[1]} className="rounded-2xl border border-white/10 bg-[#14221a] p-5 transition hover:-translate-y-1 hover:border-emerald-400/60"><span className="text-xs font-bold uppercase tracking-wider text-emerald-400">{i[3]}</span><h2 className="mt-3 text-lg font-bold">{i[0]}</h2><p className="mt-2 text-sm text-slate-400">{i[2]}</p><p className="mt-5 text-sm font-semibold text-emerald-300">Open tool →</p></a>)}</div>{filtered.length===0&&<p className="mt-10 text-center text-slate-400">No matching tools found.</p>}</div></main>
+ return <main className="min-h-screen bg-[#0b1410] px-4 py-10 text-white sm:px-8"><div className="mx-auto max-w-6xl"><a href="/tools" className="text-emerald-400">← Tools Hub</a><p className="mt-10 text-sm font-bold uppercase tracking-widest text-emerald-400">Skillora workspace</p><h1 className="mt-3 text-4xl font-bold">All Developer Tools</h1><p className="mt-3 text-slate-400">Your coding, learning, design and productivity workspace.</p><input value={q} onChange={e=>Q(e.target.value)} placeholder="Search tools..." className="mt-8 w-full rounded-xl border border-white/10 bg-[#14221a] p-4 outline-none focus:border-emerald-400"/><div className="mt-4 flex flex-wrap gap-2">{categories.map(c=><button key={c} onClick={()=>C(c)} className={`rounded-full px-4 py-2 text-sm ${category===c?"bg-emerald-500 text-black":"bg-[#14221a] text-slate-300"}`}>{c}</button>)}</div><p className="mt-6 text-sm text-slate-400">{filtered.length} tools available</p><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(i=><a key={i[1]} href={i[1]} className="rounded-2xl border border-white/10 bg-[#14221a] p-5 transition hover:-translate-y-1 hover:border-emerald-400/60"><span className="text-xs font-bold uppercase tracking-wider text-emerald-400">{i[3]}</span><h2 className="mt-3 text-lg font-bold">{i[0]}</h2><p className="mt-2 text-sm text-slate-400">{i[2]}</p><p className="mt-5 text-sm font-semibold text-emerald-300">Open tool →</p></a>)}</div>{filtered.length===0&&<p className="mt-10 text-center text-slate-400">No matching tools found.</p>}</div></main>
 }

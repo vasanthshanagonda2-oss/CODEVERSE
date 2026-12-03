@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from 'next/link';
 import {useState} from "react";
 
@@ -21,7 +21,7 @@ const items=[
 ["Interview Preparation","Prepare for technical interviews","/interview","Career"],
 ["Career Roadmap","Explore your developer career","/career","Career"],
 ["Achievements","View learning achievements","/achievements","Progress"],
-["Tools Hub","Explore all Codeverse tools","/tools","Tools"],
+["Tools Hub","Explore all Skillora tools","/tools","Tools"],
 ];
 
 export default function SearchPage(){
@@ -31,7 +31,7 @@ const categories=["All","Coding","Learning","Courses","Practice","Tools","Build"
 const results=items.filter(item=>(category==="All"||item[3]===category)&&item.join(" ").toLowerCase().includes(query.toLowerCase()));
 return <main className="min-h-screen bg-[#0b1410] px-4 py-10 text-white sm:px-8"><div className="mx-auto max-w-5xl">
 <Link href="/" className="text-emerald-400">? Home</Link>
-<h1 className="mt-8 text-4xl font-bold">Search Codeverse</h1>
+<h1 className="mt-8 text-4xl font-bold">Search Skillora</h1>
 <p className="mt-3 text-slate-400">Find your next lesson, tool or coding activity.</p>
 <input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search courses, tools, coding..." className="mt-7 w-full rounded-2xl border border-white/10 bg-[#14221a] p-5 text-lg outline-none focus:border-emerald-400"/>
 <div className="mt-5 flex flex-wrap gap-2">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={`rounded-full px-4 py-2 text-sm ${category===c?"bg-emerald-500 text-black":"bg-[#14221a] text-slate-300"}`}>{c}</button>)}</div>

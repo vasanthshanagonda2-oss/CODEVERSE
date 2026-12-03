@@ -20,7 +20,7 @@ export default function FeedbackPage(){
  <a href="/tools" className="text-emerald-400">← Tools Hub</a>
  <p className="mt-10 text-sm font-bold uppercase tracking-widest text-emerald-400">Your voice matters</p>
  <h1 className="mt-3 text-4xl font-bold">Share your feedback</h1>
- <p className="mt-3 text-slate-400">Help us make Codeverse better for everyone.</p>
+ <p className="mt-3 text-slate-400">Help us make Skillora better for everyone.</p>
  <form onSubmit={submit} className="mt-8 space-y-6 rounded-2xl border border-white/10 bg-[#14221a] p-6">
  <div><label className="font-semibold">How is your experience?</label><div className="mt-3 flex gap-2">{[1,2,3,4,5].map(n=><button type="button" key={n} onClick={()=>setRating(n)} className={`rounded-lg px-4 py-3 text-xl ${rating>=n?"bg-emerald-500 text-black":"bg-[#26352c] text-slate-400"}`}>★</button>)}</div></div>
  <div><label className="font-semibold">Feedback type</label><select value={type} onChange={e=>setType(e.target.value)} className="mt-2 w-full rounded-lg border border-white/10 bg-[#0b1410] p-3"><option>Suggestion</option><option>Bug Report</option><option>Feature Request</option><option>General Feedback</option></select></div>

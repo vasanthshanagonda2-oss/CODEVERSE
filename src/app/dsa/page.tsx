@@ -10,7 +10,7 @@ const topics = [
     title: "Introduction to DSA",
     level: "Beginner",
     time: "20 min",
-    icon: "ðŸ§ ",
+    icon: "🧠",
     description: "Understand data structures, algorithms and problem-solving.",
     content: "DSA means Data Structures and Algorithms. Data structures organise information, while algorithms describe the steps used to solve problems.",
     example: 'numbers = [10, 20, 30]\nprint(numbers[0])',
@@ -21,7 +21,7 @@ const topics = [
     title: "Arrays",
     level: "Beginner",
     time: "30 min",
-    icon: "ðŸ“¦",
+    icon: "📦",
     description: "Store and access multiple values using indexed collections.",
     content: "An array stores multiple values in an ordered collection. Each element can be accessed using its index. Python uses lists as its built-in dynamic array-like structure.",
     example: 'numbers = [10, 20, 30, 40]\nprint(numbers[2])',
@@ -32,10 +32,10 @@ const topics = [
     title: "Strings",
     level: "Beginner",
     time: "25 min",
-    icon: "ðŸ”¤",
+    icon: "🔤",
     description: "Work with text, characters and string operations.",
     content: "A string is a sequence of characters. You can access individual characters, find its length and combine strings.",
-    example: 'word = "CODEVERSE"\nprint(len(word))',
+    example: 'word = "SKILLORA"\nprint(len(word))',
     output: "9"
   },
   {
@@ -43,7 +43,7 @@ const topics = [
     title: "Searching Algorithms",
     level: "Beginner",
     time: "35 min",
-    icon: "ðŸ”Ž",
+    icon: "🔎",
     description: "Learn linear search and binary search.",
     content: "Linear search checks elements one by one. Binary search repeatedly divides a sorted search range in half.",
     example: 'numbers = [4, 8, 12, 16]\ntarget = 12\n\nfor i, number in enumerate(numbers):\n    if number == target:\n        print("Found at index", i)',
@@ -54,7 +54,7 @@ const topics = [
     title: "Sorting Algorithms",
     level: "Beginner",
     time: "40 min",
-    icon: "â†•ï¸",
+    icon: "↕️",
     description: "Understand how algorithms arrange data.",
     content: "Sorting arranges values in a particular order. Bubble sort repeatedly compares neighbouring elements. Python also provides the efficient sorted() function.",
     example: 'numbers = [5, 2, 8, 1]\nprint(sorted(numbers))',
@@ -65,7 +65,7 @@ const topics = [
     title: "Linked Lists",
     level: "Intermediate",
     time: "45 min",
-    icon: "ðŸ”—",
+    icon: "🔗",
     description: "Connect data using nodes and references.",
     content: "A linked list consists of nodes. Each node stores data and a reference to the next node. Unlike arrays, linked-list nodes do not need contiguous memory.",
     example: 'class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nfirst = Node(10)\nsecond = Node(20)\nfirst.next = second\nprint(first.next.data)',
@@ -76,7 +76,7 @@ const topics = [
     title: "Stacks and Queues",
     level: "Intermediate",
     time: "40 min",
-    icon: "ðŸ“š",
+    icon: "📚",
     description: "Learn LIFO and FIFO data structures.",
     content: "A stack follows Last In, First Out (LIFO). A queue follows First In, First Out (FIFO). Both are useful in scheduling and processing tasks.",
     example: 'stack = []\nstack.append(10)\nstack.append(20)\nprint(stack.pop())',
@@ -87,7 +87,7 @@ const topics = [
     title: "Trees and Binary Trees",
     level: "Intermediate",
     time: "50 min",
-    icon: "ðŸŒ³",
+    icon: "🌳",
     description: "Understand hierarchical data structures.",
     content: "A tree organises data hierarchically. A binary tree is a tree in which each node has at most two children.",
     example: 'class Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\nroot = Node(10)\nprint(root.value)',
@@ -98,7 +98,7 @@ const topics = [
     title: "Graphs",
     level: "Advanced",
     time: "55 min",
-    icon: "ðŸ•¸ï¸",
+    icon: "🕸️",
     description: "Explore vertices, edges and graph traversal.",
     content: "A graph contains vertices (nodes) connected by edges. Graphs can represent roads, friendships and computer networks.",
     example: 'graph = {\n    "A": ["B", "C"],\n    "B": ["A"],\n    "C": ["A"]\n}\nprint(graph["A"])',
@@ -109,7 +109,7 @@ const topics = [
     title: "Recursion",
     level: "Intermediate",
     time: "35 min",
-    icon: "ðŸ”",
+    icon: "🔁",
     description: "Solve problems by calling a function within itself.",
     content: "Recursion occurs when a function calls itself. Every recursive solution needs a base case to stop the calls.",
     example: 'def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))',
@@ -248,11 +248,11 @@ export default function DSAPage() {
     <main className="min-h-screen bg-[#f5f7f2] px-4 py-8 text-slate-800 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <Link href="/" className="text-sm font-bold text-emerald-700 hover:text-emerald-900">
-          â† Back to Dashboard
+           ← Back to Dashboard
         </Link>
 
         <section className="mt-7 rounded-3xl bg-emerald-800 p-7 text-white sm:p-10">
-          <p className="text-sm font-semibold tracking-widest text-emerald-200">CODEVERSE LEARNING PATH</p>
+          <p className="text-sm font-semibold tracking-widest text-emerald-200">SKILLORA LEARNING PATH</p>
           <h1 className="mt-3 text-4xl font-black sm:text-5xl">DSA Centre</h1>
           <p className="mt-4 max-w-2xl leading-7 text-emerald-50">
             Learn to think like a programmer. Master data structures, algorithms
@@ -305,9 +305,9 @@ export default function DSAPage() {
                     <span className="text-3xl">{topic.icon}</span>
                     <div className="min-w-0 flex-1">
                       <p className="font-bold">{index + 1}. {topic.title}</p>
-                      <p className="mt-1 text-xs text-slate-500">{topic.level} Â· {topic.time}</p>
+                      <p className="mt-1 text-xs text-slate-500">{topic.level} · {topic.time}</p>
                     </div>
-                    <span className="text-xl">{completed.includes(topic.id) ? "âœ…" : "â†’"}</span>
+                    <span className="text-xl">{completed.includes(topic.id) ? "✅" : "→"}</span>
                   </div>
                 </button>
               ))}
@@ -344,7 +344,7 @@ export default function DSAPage() {
               onClick={markComplete}
               className="mt-6 w-full rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white transition hover:bg-emerald-800"
             >
-              {completed.includes(selected.id) ? "âœ“ Lesson completed" : "Mark lesson as complete"}
+              {completed.includes(selected.id) ? "✓ Lesson completed" : "Mark lesson as complete"}
             </button>
             <p className="mt-3 text-center text-xs text-slate-400">
               {saveStatus}

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export const alt = "Codeverse - Learn, Build, Grow";
+export const alt = "Skillora - Learn, Build, Grow";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +24,7 @@ export default function OpenGraphImage() {
           DEVELOPER LEARNING PLATFORM
         </div>
         <div style={{ fontSize: 92, fontWeight: 900, marginTop: 35 }}>
-          CODEVERSE
+          SKILLORA
         </div>
         <div style={{ fontSize: 38, color: "#a7f3d0", marginTop: 20 }}>
           Learn. Build. Grow.

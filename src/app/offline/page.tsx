@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+﻿/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 export default function OfflinePage() {
@@ -8,7 +8,7 @@ export default function OfflinePage() {
         <div className="text-6xl mb-6">??</div>
         <h1 className="text-4xl font-bold mb-4">You're offline</h1>
         <p className="text-slate-400 mb-8">
-          Codeverse needs an internet connection to load this page.
+          Skillora needs an internet connection to load this page.
           Check your connection and try again.
         </p>
         <button

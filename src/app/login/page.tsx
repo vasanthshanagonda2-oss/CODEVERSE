@@ -12,7 +12,7 @@ async function LoginContent({
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#f5f7f2] px-5 py-12">
       <section className="w-full max-w-md rounded-3xl border border-emerald-100 bg-white p-8 shadow-sm">
-        <Link href="/" className="text-2xl font-black tracking-tight text-emerald-700">CODEVERSE</Link>
+        <Link href="/" className="text-2xl font-black tracking-tight text-emerald-700">SKILLORA</Link>
         <p className="mt-8 text-sm font-semibold text-emerald-700">WELCOME BACK</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-900">Continue learning</h1>
         <p className="mt-2 text-sm text-slate-500">Sign in and pick up where you left off.</p>
@@ -32,7 +32,7 @@ async function LoginContent({
           <button className="w-full rounded-xl bg-emerald-600 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-700">Log in</button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">New to CODEVERSE? <Link href="/signup" className="font-semibold text-emerald-700">Create an account</Link></p>
+        <p className="mt-6 text-center text-sm text-slate-500">New to SKILLORA? <Link href="/signup" className="font-semibold text-emerald-700">Create an account</Link></p>
         
       </section>
     </main>

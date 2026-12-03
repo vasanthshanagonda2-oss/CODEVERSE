@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+﻿/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import { useEffect } from "react";
@@ -12,7 +12,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Codeverse application error:", error);
+    console.error("Skillora application error:", error);
   }, [error]);
 
   return (
@@ -22,7 +22,7 @@ export default function ErrorPage({
         <h1 className="text-3xl font-bold">Something went wrong</h1>
         <p className="mt-3 text-slate-400">
           Your learning journey doesn't have to stop here. Try again or return
-          to your Codeverse home page.
+          to your Skillora home page.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button

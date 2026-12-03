@@ -6,7 +6,7 @@ export default function ApiTesterPage() {
   const [url, setUrl] = useState("https://jsonplaceholder.typicode.com/posts/1");
   const [method, setMethod] = useState("GET");
   const [headers, setHeaders] = useState('{\n  "Accept": "application/json"\n}');
-  const [body, setBody] = useState('{\n  "title": "Codeverse test",\n  "body": "Hello API",\n  "userId": 1\n}');
+  const [body, setBody] = useState('{\n  "title": "Skillora test",\n  "body": "Hello API",\n  "userId": 1\n}');
   const [response, setResponse] = useState("");
   const [status, setStatus] = useState("");
   const [duration, setDuration] = useState("");
