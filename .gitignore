@@ -48,3 +48,12 @@ next-env.d.ts
 *backup*
 *.before-*
 *_before_*
+# Codeverse security
+.env.*
+!.env.example
+*.key
+secrets/
+# Local development
+node_modules/
+coverage/
+*.log

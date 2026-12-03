@@ -1,0 +1,13 @@
+﻿"use client";
+import {useState} from "react";
+export default function GridPlayground(){
+ const [cols,C]=useState(3),[rows,R]=useState(2),[gap,G]=useState(12),[flow,F]=useState("row"),[align,A]=useState("stretch");
+ const css=`display: grid;\ngrid-template-columns: repeat(${cols}, minmax(0, 1fr));\ngrid-template-rows: repeat(${rows}, minmax(80px, auto));\ngap: ${gap}px;\ngrid-auto-flow: ${flow};\nalign-items: ${align};`;
+ return <main className="min-h-screen bg-[#0b1410] px-4 py-10 text-white sm:px-8"><div className="mx-auto max-w-6xl"><a href="/tools" className="text-emerald-400">← Tools Hub</a><h1 className="mt-8 text-4xl font-bold">CSS Grid Playground</h1><p className="mt-3 text-slate-400">Build responsive grid layouts and copy the CSS.</p><div className="mt-8 grid gap-6 lg:grid-cols-[300px_1fr]"><section className="space-y-6 rounded-2xl border border-white/10 bg-[#14221a] p-5">
+ <label className="block text-sm">Columns: {cols}<input type="range" min="1" max="8" value={cols} onChange={e=>C(+e.target.value)} className="mt-2 w-full accent-emerald-400"/></label>
+ <label className="block text-sm">Rows: {rows}<input type="range" min="1" max="8" value={rows} onChange={e=>R(+e.target.value)} className="mt-2 w-full accent-emerald-400"/></label>
+ <label className="block text-sm">Gap: {gap}px<input type="range" min="0" max="40" value={gap} onChange={e=>G(+e.target.value)} className="mt-2 w-full accent-emerald-400"/></label>
+ <label className="block text-sm">Auto flow<select value={flow} onChange={e=>F(e.target.value)} className="mt-2 w-full rounded-lg bg-[#0b1410] p-3">{["row","column","dense","row dense","column dense"].map(v=><option key={v}>{v}</option>)}</select></label>
+ <label className="block text-sm">Align items<select value={align} onChange={e=>A(e.target.value)} className="mt-2 w-full rounded-lg bg-[#0b1410] p-3">{["stretch","start","center","end"].map(v=><option key={v}>{v}</option>)}</select></label>
+ </section><section className="rounded-2xl border border-white/10 bg-[#14221a] p-5"><p className="mb-4 text-sm text-slate-400">Live preview</p><div style={{display:"grid",gridTemplateColumns:`repeat(${cols},minmax(0,1fr))`,gridTemplateRows:`repeat(${rows},minmax(80px,auto))`,gap,gridAutoFlow:flow as "row",alignItems:align as "stretch"}}>{Array.from({length:cols*rows},(_,i)=><div key={i} className="flex min-h-20 items-center justify-center rounded-xl bg-emerald-700 font-bold">{i+1}</div>)}</div><div className="mt-6 rounded-xl bg-[#0b1410] p-4"><pre className="whitespace-pre-wrap text-sm text-emerald-300">{css}</pre><button onClick={()=>navigator.clipboard.writeText(css)} className="mt-4 rounded-lg bg-emerald-500 px-5 py-3 font-bold text-black">Copy CSS</button></div></section></div></div></main>
+}

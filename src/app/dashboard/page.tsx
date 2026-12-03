@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";

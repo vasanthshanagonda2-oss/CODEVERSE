@@ -1,627 +1,584 @@
-﻿"use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Editor from "@monaco-editor/react";
 import Link from "next/link";
-import initSqlJs, { type Database } from "sql.js";
+import { createClient } from "@/lib/supabase/client";
 
-type Language = "python" | "javascript" | "sql";
+type Language =
+  | "python" | "javascript" | "sql" | "html" | "c"
+  | "cpp" | "java" | "react" | "git" | "typescript" | "ml";
 
-const STARTER_CODE: Record<Language, string> = {
-  python: `# Welcome to CODEVERSE!
+const languages: { id: Language; name: string; ext: string }[] = [
+  { id: "python", name: "Python", ext: "py" },
+  { id: "sql", name: "SQL", ext: "sql" },
+  { id: "javascript", name: "JavaScript", ext: "js" },
+  { id: "html", name: "HTML & CSS", ext: "html" },
+  { id: "c", name: "C", ext: "c" },
+  { id: "cpp", name: "C++", ext: "cpp" },
+  { id: "java", name: "Java", ext: "java" },
+  { id: "react", name: "React", ext: "jsx" },
+  { id: "git", name: "Git & GitHub", ext: "txt" },
+  { id: "typescript", name: "TypeScript", ext: "ts" },
+  { id: "ml", name: "Machine Learning", ext: "py" },
+];
 
-name = "Developer"
-age = 20
-
-print("Hello,", name)
-print("Welcome to Python!")
-print("Your age is:", age)
-
-# Try changing these values!
-`,
-  javascript: `// Welcome to CODEVERSE!
-
-const name = "Developer";
-const age = 20;
-
-console.log("Hello,", name);
-console.log("Welcome to JavaScript!");
-console.log("Your age is:", age);
-
-// Try changing these values!
-`,
-  sql: `-- Welcome to CODEVERSE!
-
-CREATE TABLE IF NOT EXISTS students (
-  id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL,
-  age INTEGER
-);
-
-INSERT INTO students (name, age)
-VALUES ('Alex', 21), ('Sam', 22);
-
-SELECT * FROM students;
-`
+const starters: Record<Language, string> = {
+  python: 'name = "Developer"\nprint("Hello", name)\nprint("Welcome to Codeverse!")',
+  javascript: 'const name = "Developer";\nconsole.log("Hello", name);\nconsole.log("Welcome to Codeverse!");',
+  sql: "CREATE TABLE students (id INTEGER, name TEXT, marks INTEGER);\nINSERT INTO students VALUES (1, 'Alex', 90), (2, 'Sam', 80);\nSELECT * FROM students;",
+  html: '<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody { font-family: Arial; padding: 30px; background: #eef8f0; }\nh1 { color: #16834b; }\n</style>\n</head>\n<body>\n<h1>Hello Codeverse!</h1>\n<p>Build your first website.</p>\n</body>\n</html>',
+  c: '#include <stdio.h>\n\nint main() {\n    printf("Hello, Codeverse!\\n");\n    return 0;\n}',
+  cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, Codeverse!" << endl;\n    return 0;\n}',
+  java: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Codeverse!");\n    }\n}',
+  react: 'function App() {\n  return (\n    <div style={{padding: 30, fontFamily: "Arial"}}>\n      <h1>Hello Codeverse!</h1>\n      <p>Welcome to React.</p>\n    </div>\n  );\n}\n\nexport default App;',
+  git: 'git init\ngit status\ngit add .\ngit commit -m "My first commit"\ngit branch\ngit log',
+  typescript: 'const greeting: string = "Hello Codeverse!";\nconst age: number = 20;\n\nconsole.log(greeting);\nconsole.log("Age:", age);',
+  ml: 'import numpy as np\n\n# Simple machine learning data example\nfeatures = np.array([[1], [2], [3], [4], [5]])\nlabels = np.array([2, 4, 6, 8, 10])\n\nprint("Features:")\nprint(features)\nprint("Labels:")\nprint(labels)\nprint("Learning environment ready!")'
 };
 
-const examples: Record<Language, { name: string; code: string }[]> = {
-  python: [
-    { name: "Hello World", code: 'print("Hello, World!")\nprint("Welcome to CODEVERSE!")' },
-    { name: "Variables", code: 'name = "Alex"\nage = 21\nlanguage = "Python"\n\nprint("Name:", name)\nprint("Age:", age)\nprint("Learning:", language)' },
-    { name: "Calculator", code: "number1 = 25\nnumber2 = 15\n\nprint(\"Addition:\", number1 + number2)\nprint(\"Subtraction:\", number1 - number2)\nprint(\"Multiplication:\", number1 * number2)\nprint(\"Division:\", number1 / number2)" },
-    { name: "Loops", code: 'for number in range(1, 6):\n    print("Number:", number)\n\nprint("Loop completed!")' },
-    { name: "Functions", code: 'def greet(name):\n    return "Hello, " + name + "!"\n\nmessage = greet("Developer")\nprint(message)' },
-    { name: "Lists", code: 'languages = ["Python", "JavaScript", "Java", "C++"]\n\nfor language in languages:\n    print(language)' }
-  ],
-  javascript: [
-    { name: "Hello World", code: 'console.log("Hello, World!");\nconsole.log("Welcome to CODEVERSE!");' },
-    { name: "Variables", code: 'const name = "Alex";\nconst age = 21;\nconst language = "JavaScript";\n\nconsole.log("Name:", name);\nconsole.log("Age:", age);\nconsole.log("Learning:", language);' },
-    { name: "Calculator", code: 'const a = 25;\nconst b = 15;\n\nconsole.log("Addition:", a + b);\nconsole.log("Subtraction:", a - b);\nconsole.log("Multiplication:", a * b);\nconsole.log("Division:", a / b);' },
-    { name: "Loops", code: 'for (let i = 1; i <= 5; i++) {\n  console.log("Number:", i);\n}\n\nconsole.log("Loop completed!");' },
-    { name: "Functions", code: 'function greet(name) {\n  return "Hello, " + name + "!";\n}\n\nconsole.log(greet("Developer"));' },
-    { name: "Arrays", code: 'const languages = ["Python", "JavaScript", "Java", "C++"];\n\nlanguages.forEach(language => {\n  console.log(language);\n});' }
-  ],
-  sql: [
-    { name: "Create Table", code: 'CREATE TABLE students (\n  id INTEGER PRIMARY KEY,\n  name TEXT,\n  age INTEGER\n);\n\nINSERT INTO students (name, age)\nVALUES ("Alex", 21), ("Sam", 22);\n\nSELECT * FROM students;' },
-    { name: "Select Data", code: 'CREATE TABLE products (id INTEGER, name TEXT, price REAL);\nINSERT INTO products VALUES (1, "Laptop", 50000), (2, "Phone", 20000);\n\nSELECT * FROM products;' },
-    { name: "Filter Data", code: 'CREATE TABLE students (name TEXT, marks INTEGER);\nINSERT INTO students VALUES ("Alex", 85), ("Sam", 65), ("Riya", 95);\n\nSELECT * FROM students WHERE marks > 80;' },
-    { name: "Sort Data", code: 'CREATE TABLE scores (name TEXT, marks INTEGER);\nINSERT INTO scores VALUES ("Alex", 85), ("Sam", 65), ("Riya", 95);\n\nSELECT * FROM scores ORDER BY marks DESC;' },
-    { name: "Count Records", code: 'CREATE TABLE students (name TEXT);\nINSERT INTO students VALUES ("Alex"), ("Sam"), ("Riya");\n\nSELECT COUNT(*) AS total_students FROM students;' }
-  ]
-};
+
+let codeverseJavaReady: Promise<void> | null = null;
+let codeversePgReady: Promise<any> | null = null;
+
+async function getCodeversePostgres() {
+  if (!codeversePgReady) {
+    codeversePgReady = (async () => {
+      const { PGlite } = await import("@electric-sql/pglite");
+      return await PGlite.create("idb://codeverse-postgres");
+    })();
+  }
+
+  return await codeversePgReady;
+}
+let codeverseJavaCompiledSource: string | null = null;
+
+async function ensureCodeverseJava() {
+  const w = window as any;
+
+  if (!w.cheerpjInit) {
+    await new Promise<void>((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cjrtnc.leaningtech.com/5.0/loader.js";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Could not load Java 21 runtime."));
+      document.head.appendChild(script);
+    });
+  }
+
+  if (!codeverseJavaReady) {
+    codeverseJavaReady = w.cheerpjInit({
+      version: 21,
+      status: "none"
+    });
+  }
+
+  await codeverseJavaReady;
+}
 
 export default function Playground() {
   const [language, setLanguage] = useState<Language>("python");
-  const [code, setCode] = useState(STARTER_CODE.python);
-  const [output, setOutput] = useState("Your program output will appear here.");
+  const [code, setCode] = useState(starters.python);
+  const [output, setOutput] = useState("Your output will appear here.");
   const [error, setError] = useState("");
-  const [aiAnswer, setAiAnswer] = useState("");
-  const [aiError, setAiError] = useState("");
-  const [aiLoading, setAiLoading] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [preview, setPreview] = useState(false);
   const [running, setRunning] = useState(false);
-  const [runtimeReady, setRuntimeReady] = useState(false);
-  const [activeTab, setActiveTab] = useState("output");
-  const [selectedExample, setSelectedExample] = useState("Custom");
+  const [projectName, setProjectName] = useState("");
+  const [projects, setProjects] = useState<any[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState("");
+  const [aiAnswer, setAiAnswer] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
 
-  const pyodideRef = useRef<PyodideRuntime | null>(null);
-  const sqlRef = useRef<Database | null>(null);
-  const pythonLoadingRef = useRef<Promise<PyodideRuntime> | null>(null);
-
-  async function initializePython(): Promise<PyodideRuntime> {
-    if (pyodideRef.current) return pyodideRef.current;
-    if (pythonLoadingRef.current) return pythonLoadingRef.current;
-
-    setLoading(true);
-
-    const promise = (async () => {
-      if (!window.loadPyodide) {
-        let script = document.querySelector<HTMLScriptElement>(
-          'script[data-codeverse-pyodide="true"]'
-        );
-
-        if (!script) {
-          script = document.createElement("script");
-          script.src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
-          script.async = true;
-          script.dataset.codeversePyodide = "true";
-          document.body.appendChild(script);
-        }
-
-        await new Promise<void>((resolve, reject) => {
-          if (window.loadPyodide) {
-            resolve();
-            return;
-          }
-
-          script!.addEventListener("load", () => resolve(), { once: true });
-          script!.addEventListener(
-            "error",
-            () => reject(new Error("Could not download Python. Check your internet connection.")),
-            { once: true }
-          );
-        });
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        const { data, error } = await supabase
+          .from("coding_projects")
+          .select("*")
+          .eq("user_id", user.id)
+          .order("updated_at", { ascending: false });
+        if (error) throw error;
+        if (active) setProjects(data || []);
+      } catch (e) {
+        console.error(e);
       }
+    }
+    load();
+    return () => { active = false; };
+  }, []);
 
-      if (!window.loadPyodide) {
-        throw new Error("Python runtime failed to initialize.");
+  useEffect(() => {
+    if (!selectedId) return;
+    const timer = setTimeout(async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        const { error } = await supabase.from("coding_projects")
+          .update({
+            name: projectName.trim() || "Untitled Project",
+            language, code, updated_at: new Date().toISOString()
+          })
+          .eq("id", selectedId).eq("user_id", user.id);
+        if (error) throw error;
+        setSaveStatus("? Changes saved automatically");
+      } catch {
+        setSaveStatus("Autosave failed.");
       }
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [code, language, projectName, selectedId]);
 
-      const pyodide = await window.loadPyodide({
-        indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
-      });
-
-      pyodideRef.current = pyodide;
-      setRuntimeReady(true);
-      return pyodide;
-    })();
-
-    pythonLoadingRef.current = promise;
-
+  async function saveProject() {
     try {
-      return await promise;
-    } finally {
-      pythonLoadingRef.current = null;
-      setLoading(false);
-    }
-  }
+      setSaveStatus("Saving...");
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Please sign in to save projects.");
 
-  async function runPython() {
-    const pyodide = await initializePython();
-    let capturedOutput = "";
+      const values = {
+        name: projectName.trim() || "Untitled Project",
+        language, code, updated_at: new Date().toISOString()
+      };
 
-    pyodide.setStdout({
-      batched: (text: string) => {
-        capturedOutput += text + "\n";
+      if (selectedId) {
+        const { error } = await supabase.from("coding_projects")
+          .update(values).eq("id", selectedId).eq("user_id", user.id);
+        if (error) throw error;
+        setProjects(p => p.map(x => x.id === selectedId ? { ...x, ...values } : x));
+      } else {
+        const { data, error } = await supabase.from("coding_projects")
+          .insert({ ...values, user_id: user.id })
+          .select().single();
+        if (error) throw error;
+        setSelectedId(data.id);
+        setProjects(p => [data, ...p]);
       }
-    });
-
-    pyodide.setStderr({
-      batched: (text: string) => {
-        capturedOutput += text + "\n";
-      }
-    });
-
-    await pyodide.runPythonAsync(code);
-
-    setOutput(
-      capturedOutput.trimEnd() ||
-      "Program executed successfully. No output was produced."
-    );
-  }
-
-  async function runJavaScript() {
-    const workerCode = `
-self.onmessage = async (event) => {
-  const format = value => {
-    if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2) ?? String(value); }
-    catch { return String(value); }
-  };
-
-  const logs = [];
-  const capture = (...args) => logs.push(args.map(format).join(" "));
-  const fakeConsole = {
-    log: capture,
-    info: capture,
-    warn: capture,
-    error: capture,
-    table: capture
-  };
-
-  try {
-    const execute = new Function(
-      "console",
-      "return (async () => {\\n" + event.data.code + "\\n})()"
-    );
-
-    await execute(fakeConsole);
-
-    self.postMessage({
-      output: logs.join("\\n") || "Program executed successfully. No output was produced."
-    });
-  } catch (error) {
-    self.postMessage({
-      error: error && error.stack ? error.stack : String(error)
-    });
-  }
-};
-`;
-
-    const blob = new Blob([workerCode], { type: "application/javascript" });
-    const workerUrl = URL.createObjectURL(blob);
-    const worker = new Worker(workerUrl);
-
-    try {
-      const result = await new Promise<{ output?: string; error?: string }>((resolve, reject) => {
-        const timeout = window.setTimeout(() => {
-          worker.terminate();
-          reject(new Error("Execution stopped: your program took too long (8 seconds)."));
-        }, 8000);
-
-        worker.onmessage = event => {
-          window.clearTimeout(timeout);
-          resolve(event.data);
-        };
-
-        worker.onerror = event => {
-          window.clearTimeout(timeout);
-          reject(new Error(event.message || "JavaScript execution failed."));
-        };
-
-        worker.postMessage({ code });
-      });
-
-      if (result.error) throw new Error(result.error);
-      setOutput(result.output || "Program executed successfully.");
-    } finally {
-      worker.terminate();
-      URL.revokeObjectURL(workerUrl);
+      setSaveStatus("? Project saved successfully!");
+    } catch (e) {
+      setSaveStatus(e instanceof Error ? e.message : "Save failed.");
     }
-  }
-
-  async function runSQL() {
-    if (!sqlRef.current) {
-      const SQL = await initSqlJs({
-        locateFile: () => "/sql-wasm.wasm"
-      });
-
-      sqlRef.current = new SQL.Database();
-    }
-
-    const results = sqlRef.current.exec(code);
-
-    if (results.length === 0) {
-      setOutput("SQL executed successfully. No rows were returned.");
-      return;
-    }
-
-    const formatted = results.map((result, index) => {
-      const heading = "Result " + (index + 1);
-      const header = result.columns.join(" | ");
-      const separator = result.columns.map(() => "---").join(" | ");
-      const rows = result.values.map(row =>
-        row.map(value => value === null ? "NULL" : String(value)).join(" | ")
-      );
-
-      return [heading, header, separator, ...rows].join("\n");
-    });
-
-    setOutput(formatted.join("\n\n"));
   }
 
   async function runCode() {
-    if (!code.trim()) {
-      setError("Write some code before running.");
-      setActiveTab("errors");
-      return;
-    }
-
     setRunning(true);
     setError("");
     setOutput("");
-    setActiveTab("output");
+    setPreview(false);
 
     try {
-      if (language === "python") await runPython();
-      if (language === "javascript") await runJavaScript();
-      if (language === "sql") await runSQL();
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : String(err));
-      setActiveTab("errors");
+      if (language === "html" || language === "react") {
+        setPreview(true);
+        setOutput("Live preview ready.");
+        return;
+      }
+
+      if (language === "git") {
+        const commands = code.split("\n").filter(Boolean);
+        const results = commands.map(command => {
+          const cmd = command.trim();
+          if (cmd === "git init") return "Initialized empty Git repository.";
+          if (cmd === "git status") return "On branch main\nNothing committed yet.";
+          if (cmd.startsWith("git add")) return "Files staged successfully.";
+          if (cmd.startsWith("git commit")) return "[main (root-commit)] Commit created.";
+          if (cmd === "git branch") return "* main";
+          if (cmd === "git log") return "No commits yet.";
+          return `Practice command: ${cmd}`;
+        });
+        setOutput(results.join("\n\n"));
+        return;
+      }
+
+      if (language === "python" || language === "ml") {
+        const script = document.createElement("script");
+        if (!(window as any).loadPyodide) {
+          await new Promise<void>((resolve, reject) => {
+            script.src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("Could not load Python runtime."));
+            document.head.appendChild(script);
+          });
+        }
+        const py = await (window as any).loadPyodide({
+          indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
+        });
+        if (language === "ml") {
+          await py.loadPackage(["numpy"]);
+        }
+        let result = "";
+        py.setStdout({ batched: (text: string) => { result += text + "\n"; } });
+        py.setStderr({ batched: (text: string) => { result += text + "\n"; } });
+        await py.runPythonAsync(code);
+        setOutput(result.trim() || "Executed successfully.");
+        return;
+      }
+
+      if (language === "javascript") {
+        const logs: string[] = [];
+        const fakeConsole = {
+          log: (...args: unknown[]) => logs.push(args.map(String).join(" ")),
+          warn: (...args: unknown[]) => logs.push(args.map(String).join(" ")),
+          error: (...args: unknown[]) => logs.push(args.map(String).join(" "))
+        };
+        const execute = new Function("console", `"use strict"; ${code}`);
+        execute(fakeConsole);
+        setOutput(logs.join("\n") || "Executed successfully.");
+        return;
+      }
+
+      if (language === "typescript") {
+        const response = await fetch("https://cdn.jsdelivr.net/npm/typescript@5.8.3/lib/typescript.js");
+        if (!response.ok) throw new Error("Could not load TypeScript compiler.");
+        const source = await response.text();
+        const blob = new Blob([source], { type: "text/javascript" });
+        const url = URL.createObjectURL(blob);
+        const compiler = document.createElement("script");
+        compiler.src = url;
+        await new Promise<void>((resolve, reject) => {
+          compiler.onload = () => resolve();
+          compiler.onerror = () => reject(new Error("TypeScript compiler failed to load."));
+          document.head.appendChild(compiler);
+        });
+        const ts = (window as any).ts;
+        const js = ts.transpile(code, { target: ts.ScriptTarget.ES2020 });
+        const logs: string[] = [];
+        new Function("console", js)({
+          log: (...args: unknown[]) => logs.push(args.map(String).join(" "))
+        });
+        setOutput(logs.join("\n") || "TypeScript compiled and executed.");
+        URL.revokeObjectURL(url);
+        return;
+      }
+
+      if (language === "sql") {
+        setOutput("Starting PostgreSQL...");
+
+        const db = await getCodeversePostgres();
+        const results = await db.exec(code);
+
+        const formattedResults = results
+          .map((result: any) => {
+            if (result.fields?.length) {
+              const columns = result.fields.map(
+                (field: any) => field.name
+              );
+
+              const rows = result.rows.map((row: any) =>
+                columns.map((column: string) =>
+                  String(row[column] ?? "NULL")
+                ).join(" | ")
+              );
+
+              return [columns.join(" | "), ...rows].join("\n");
+            }
+
+            return result.command
+              ? `${result.command} successful.`
+              : "";
+          })
+          .filter(Boolean);
+
+        setOutput(
+          formattedResults.join("\n\n") ||
+          "PostgreSQL executed successfully. No rows returned."
+        );
+
+        return;
+      }
+      if (language === "c" || language === "cpp") {
+        const worker = new Worker("/clang-worker.js");
+
+        try {
+          const result = await new Promise<any>((resolve, reject) => {
+            const timer = setTimeout(() => {
+              worker.terminate();
+              reject(new Error("Compilation timed out."));
+            }, 60000);
+
+            worker.onmessage = (event) => {
+              clearTimeout(timer);
+              resolve(event.data);
+            };
+
+            worker.onerror = (event) => {
+              clearTimeout(timer);
+              reject(new Error(event.message || "Compiler worker failed."));
+            };
+
+            worker.postMessage({ language, code });
+          });
+
+          if (!result.success) throw new Error(result.errors);
+          setOutput(result.output || "Program executed successfully.");
+          if (result.errors) setError(result.errors);
+        } finally {
+          worker.terminate();
+        }
+        return;
+      }
+
+      if (language === "java") {
+        const w = window as any;
+
+        setOutput("Starting Java 21 runtime...");
+
+        await ensureCodeverseJava();
+
+        const packageMatch = code.match(/^\s*package\s+([\w.]+)\s*;/m);
+        const classMatch = code.match(/\b(?:public\s+)?class\s+([A-Za-z_$][\w$]*)/);
+
+        if (!classMatch) {
+          throw new Error("Java class declaration not found.");
+        }
+
+        const className = classMatch[1];
+        const packageName = packageMatch ? packageMatch[1] : "";
+        const mainClass = packageName
+          ? packageName + "." + className
+          : className;
+
+        const mainPattern = /(\bstatic\s+void\s+main\s*\([^)]*\)\s*\{)/;
+
+        if (!mainPattern.test(code)) {
+          throw new Error("A static void main(String[] args) method is required.");
+        }
+
+        const outputFile = "/files/codeverse-java-output.txt";
+
+        const instrumentedCode = code.replace(
+          mainPattern,
+          (signature) => {
+            const safeSignature = /\bthrows\b/.test(signature)
+              ? signature
+              : signature.replace(/\s*\{$/, " throws Exception {");
+
+            return `${safeSignature}
+              java.io.PrintStream __codeverseOutput =
+                new java.io.PrintStream(
+                  new java.io.FileOutputStream("${outputFile}"), true
+                );
+              System.setOut(__codeverseOutput);
+              System.setErr(__codeverseOutput);
+            `;
+          }
+        );
+
+        const javaWasCached = codeverseJavaCompiledSource === instrumentedCode;
+        if (!javaWasCached) {
+          w.cheerpOSAddStringFile(
+            "/str/" + className + ".java",
+            instrumentedCode
+          );
+
+          setOutput("Compiling Java with javac...");
+
+          const compileExit = await w.cheerpjRunMain(
+            "com.sun.tools.javac.Main",
+            "",
+            "-d",
+            "/files/",
+            "/str/" + className + ".java"
+          );
+
+          if (compileExit !== 0) {
+            throw new Error(
+              "Java compilation failed. Check the browser console for compiler diagnostics."
+            );
+          }
+
+          codeverseJavaCompiledSource = instrumentedCode;
+        } else {
+          setOutput("Using cached Java compilation...");
+        }
+
+        setOutput("Compilation successful. Running Java program...");
+
+        const javaExecutionStartedAt = performance.now();
+        const runExit = await w.cheerpjRunMain(mainClass, "/files/");
+        const javaExecutionMs = Math.round(performance.now() - javaExecutionStartedAt);
+
+        const outputBlob = await w.cjFileBlob(outputFile);
+        const javaOutput = await outputBlob.text();
+
+        setOutput(
+          (javaOutput || "").trim() ||
+          (runExit === 0 ? "Program executed successfully. No output." : "")
+          + "`nExecution time: " + javaExecutionMs + " ms"
+        );
+
+        if (runExit !== 0) {
+          throw new Error("Java program exited with code " + runExit);
+        }
+
+        return;
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setRunning(false);
     }
   }
 
-  function resetCode() {
-    setCode(STARTER_CODE[language]);
-    setOutput("Editor reset. Ready for your next experiment.");
-    setError("");
-    setAiAnswer("");
-    setAiError("");
-    setSelectedExample("Custom");
-
-    if (language === "sql" && sqlRef.current) {
-      sqlRef.current.close();
-      sqlRef.current = null;
-    }
-  }
-
-  function changeLanguage(nextLanguage: Language) {
-    setLanguage(nextLanguage);
-    setCode(STARTER_CODE[nextLanguage]);
-    setOutput("Ready to run your " + nextLanguage + " program.");
-    setError("");
-    setAiAnswer("");
-    setAiError("");
-    setSelectedExample("Custom");
-    setActiveTab("output");
-  }
-
-  function loadExample(example: { name: string; code: string }) {
-    setCode(example.code);
-    setSelectedExample(example.name);
-    setOutput("Example loaded. Press Run Code to execute it.");
-    setError("");
-    setActiveTab("output");
-  }
-
   async function askAI(mode: "explain" | "debug") {
-    if (!code.trim()) {
-      setAiError("Write some code first.");
-      setActiveTab("ai");
-      return;
-    }
-
     setAiLoading(true);
-    setAiError("");
     setAiAnswer("");
-    setActiveTab("ai");
-
-    const prompt = mode === "explain"
-      ? "Explain this " + language + " code to a complete beginner. Explain what each important part does, step by step, and give a simple example if useful.\n\nCODE:\n" + code
-      : "Debug this " + language + " code. Identify errors, explain their causes in beginner-friendly English, and show corrected code. If an execution error occurred, consider it too.\n\nEXECUTION ERROR:\n" + (error || "No execution error supplied.") + "\n\nCODE:\n" + code;
-
     try {
       const response = await fetch("/api/tutor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: [{ role: "user", content: prompt.slice(0, 9500) }]
+          messages: [{
+            role: "user",
+            content: `${mode === "explain" ? "Explain" : "Debug"} this ${language} code for a beginner:\n\n${code}\n\nExecution error: ${error}`
+          }]
         })
       });
-
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "AI Tutor could not respond.");
-      }
-
-      setAiAnswer(data.answer || "No answer was returned.");
-    } catch (err: unknown) {
-      setAiError(err instanceof Error ? err.message : String(err));
+      if (!response.ok) throw new Error(data.error || "AI Tutor unavailable.");
+      setAiAnswer(data.answer);
+    } catch (e) {
+      setAiAnswer(e instanceof Error ? e.message : String(e));
     } finally {
       setAiLoading(false);
     }
   }
 
-  const languageExamples = examples[language];
+  const selected = languages.find(x => x.id === language)!;
+  const editorLanguage = language === "cpp" ? "cpp" :
+    language === "c" ? "c" :
+    language === "html" ? "html" :
+    language === "react" ? "javascript" :
+    language === "ml" ? "python" : language;
+
+  const previewDocument = language === "react"
+    ? `<!doctype html><html><head><script src="https://unpkg.com/react@18/umd/react.development.js"></script><script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script><script src="https://unpkg.com/@babel/standalone/babel.min.js"></script></head><body><div id="root"></div><script type="text/babel">${code}\nReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));</script></body></html>`
+    : code;
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#101915] text-slate-200">
-      <header className="flex items-center justify-between border-b border-white/10 bg-[#17231d] px-4 py-4 md:px-7">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 font-bold text-white">
-            C
-          </Link>
-          <div>
-            <h1 className="font-extrabold tracking-wide">CODEVERSE</h1>
-            <p className="text-[10px] tracking-[2px] text-slate-400">CODE PLAYGROUND</p>
-          </div>
-        </div>
-
-        <div className="hidden items-center gap-2 text-xs text-slate-400 sm:flex">
-          <span className={`h-2 w-2 rounded-full ${language === "python" ? runtimeReady ? "bg-emerald-400" : "bg-amber-400" : "bg-emerald-400"}`} />
-          {language === "python"
-            ? runtimeReady ? "Python Runtime Ready" : "Python Runtime Loads on Run"
-            : language === "sql" ? "SQL Browser Runtime" : "JavaScript Web Worker"}
-        </div>
-
-        <Link href="/" className="rounded-xl border border-white/10 px-4 py-2 text-xs font-semibold hover:bg-white/5">
-          ← Dashboard
-        </Link>
+    <main className="min-h-screen bg-[#101915] text-slate-200">
+      <header className="flex items-center justify-between border-b border-white/10 bg-[#17231d] p-4">
+        <Link href="/" className="font-black tracking-widest text-emerald-400">CODEVERSE</Link>
+        <span className="text-xs text-slate-400">UNIVERSAL CODE PLAYGROUND</span>
+        <Link href="/" className="text-sm hover:text-emerald-400">? Dashboard</Link>
       </header>
 
-      <section className="border-b border-white/10 bg-[#17231d] px-4 py-5 md:px-7">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <section className="p-4 md:p-7">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
-              Development Workspace
-            </p>
-            <h2 className="mt-1 text-2xl font-bold">Code Playground</h2>
-            <p className="mt-1 text-xs text-slate-400">
-              Write code, run programs and learn with your AI Tutor.
-            </p>
+            <h1 className="text-2xl font-bold">Universal Playground</h1>
+            <p className="mt-1 text-sm text-slate-400">Learn, build, experiment and create.</p>
           </div>
-
           <div className="flex flex-wrap gap-2">
-            <button
-              onClick={resetCode}
-              disabled={running || loading}
-              className="rounded-xl border border-white/10 px-4 py-3 text-xs font-semibold hover:bg-white/5 disabled:opacity-40"
-            >
-              ↺ Reset
-            </button>
-
-            <button
-              onClick={() => runCode()}
-              disabled={running || loading}
-              className="rounded-xl bg-emerald-600 px-6 py-3 text-xs font-bold text-white shadow-lg transition hover:bg-emerald-500 disabled:opacity-50"
-            >
-              {loading ? "Loading Python..." : running ? "Running..." : "▶ Run Code"}
+            <button onClick={() => { setCode(starters[language]); setError(""); setOutput("Editor reset."); setPreview(false); }}
+              className="rounded-lg border border-white/10 px-4 py-2 text-sm">? Reset</button>
+            <button onClick={runCode} disabled={running}
+              className="rounded-lg bg-emerald-600 px-6 py-2 text-sm font-bold hover:bg-emerald-500 disabled:opacity-50">
+              {running ? "Running..." : "? Run Code"}
             </button>
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {(["python", "javascript", "sql"] as Language[]).map(item => (
-            <button
-              key={item}
-              onClick={() => changeLanguage(item)}
-              disabled={running || aiLoading}
-              className={`rounded-xl px-5 py-3 text-xs font-bold capitalize transition ${
-                language === item
-                  ? "bg-emerald-600 text-white"
-                  : "border border-white/10 bg-white/5 text-slate-400 hover:bg-white/10"
-              }`}
-            >
-              {item === "javascript" ? "JavaScript" : item.toUpperCase()}
+        <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11">
+          {languages.map(item => (
+            <button key={item.id} onClick={() => {
+              setLanguage(item.id); setCode(starters[item.id]);
+              setOutput("Ready to run " + item.name); setError("");
+              setPreview(false); setSelectedId(null); setProjectName("");
+              if (item.id === "java") {
+                void ensureCodeverseJava().catch(e =>
+                  setError(e instanceof Error ? e.message : String(e))
+                );
+              }
+            }}
+              className={`rounded-xl px-3 py-3 text-xs font-bold transition ${
+                language === item.id ? "bg-emerald-600 text-white" : "border border-white/10 bg-[#17231d] text-slate-400 hover:border-emerald-500"
+              }`}>
+              {item.name}
             </button>
           ))}
         </div>
-      </section>
 
-      <section className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-[#142019] px-4 py-3 md:px-7">
-        <span className="mr-2 text-xs font-semibold text-slate-400">Examples:</span>
-        {languageExamples.map(example => (
-          <button
-            key={example.name}
-            onClick={() => loadExample(example)}
-            className={`rounded-lg px-3 py-2 text-xs transition ${
-              selectedExample === example.name
-                ? "bg-emerald-600/20 text-emerald-300"
-                : "bg-white/5 text-slate-400 hover:bg-white/10"
-            }`}
-          >
-            {example.name}
-          </button>
-        ))}
-      </section>
-
-      <section className="grid min-h-[680px] flex-1 lg:grid-cols-[1fr_390px]">
-        <div className="flex min-w-0 flex-col border-b border-white/10 lg:border-b-0 lg:border-r">
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#17231d] px-5 py-3">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-blue-400">◆</span>
-              <span className="font-semibold">
-                {language === "python" ? "main.py" : language === "javascript" ? "main.js" : "main.sql"}
-              </span>
-              <span className="text-slate-500">• {language.toUpperCase()}</span>
-            </div>
-            <span className="text-[10px] text-slate-500">UTF-8</span>
-          </div>
-
-          <div className="min-h-[420px] flex-1 bg-[#101915]">
-            <Editor
-              height="100%"
-              language={language}
-              theme="vs-dark"
-              value={code}
-              onChange={value => {
-                setCode(value || "");
-                setSelectedExample("Custom");
-              }}
-              options={{
-                minimap: { enabled: false },
-                fontSize: 14,
-                fontFamily: "Consolas, monospace",
-                lineNumbers: "on",
-                automaticLayout: true,
-                scrollBeyondLastLine: false,
-                tabSize: language === "python" ? 4 : 2,
-                insertSpaces: true,
-                wordWrap: "on",
-                padding: { top: 20 },
-                suggestOnTriggerCharacters: true,
-                quickSuggestions: true
-              }}
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#17231d] px-5 py-3">
-            <span className="text-[10px] text-slate-500">
-              {language.toUpperCase()} · Browser execution · {code.split("\n").length} lines
-            </span>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => askAI("explain")}
-                disabled={aiLoading || running}
-                className="rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 disabled:opacity-40"
-              >
-                ✨ Explain with AI
-              </button>
-              <button
-                onClick={() => askAI("debug")}
-                disabled={aiLoading || running}
-                className="rounded-lg border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 disabled:opacity-40"
-              >
-                🛠 Debug with AI
-              </button>
-            </div>
-          </div>
+        <div className="mb-4 flex flex-wrap gap-2 rounded-xl border border-white/10 bg-[#17231d] p-3">
+          <input value={projectName} onChange={e => setProjectName(e.target.value)}
+            placeholder="Project name..."
+            className="min-w-[150px] flex-1 rounded-lg bg-[#101915] px-3 py-2 text-sm outline-none" />
+          <button onClick={saveProject} className="rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold">?? Save Project</button>
+          <button onClick={() => {
+            setSelectedId(null); setProjectName(""); setLanguage("python");
+            setCode(starters.python); setOutput("New project created.");
+          }} className="rounded-lg border border-white/10 px-4 py-2 text-xs">+ New</button>
+          <span className="self-center text-xs text-emerald-400">{saveStatus}</span>
         </div>
 
-        <aside className="flex min-w-0 flex-col bg-[#121d17]">
-          <div className="flex border-b border-white/10">
-            {[
-              { id: "output", label: "▣ Output" },
-              { id: "errors", label: "⚠ Errors" },
-              { id: "ai", label: "✨ AI Tutor" }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 border-b-2 px-2 py-4 text-xs font-bold ${
-                  activeTab === tab.id
-                    ? tab.id === "errors"
-                      ? "border-red-400 text-red-400"
-                      : "border-emerald-500 text-emerald-400"
-                    : "border-transparent text-slate-500"
-                }`}
-              >
-                {tab.label}
+        <details className="mb-4 rounded-xl border border-white/10 bg-[#17231d] p-4">
+          <summary className="cursor-pointer text-sm font-bold">?? My Saved Projects ({projects.length})</summary>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {projects.map(project => (
+              <button key={project.id} onClick={() => {
+                setSelectedId(project.id); setProjectName(project.name);
+                setLanguage(project.language); setCode(project.code);
+                setOutput("Project opened."); setError(""); setPreview(false);
+              }} className="rounded-lg border border-white/10 p-3 text-left hover:border-emerald-500">
+                <span className="block text-sm font-bold">{project.name}</span>
+                <span className="text-xs text-emerald-400">{project.language}</span>
               </button>
             ))}
           </div>
+        </details>
 
-          <div className="flex-1 overflow-auto p-5">
-            {activeTab === "output" && (
-              <>
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Console Output</span>
-                  <button onClick={() => setOutput("")} className="text-xs text-slate-500 hover:text-white">
-                    Clear
-                  </button>
-                </div>
-                <div className="rounded-xl border border-white/5 bg-[#0c1410] p-4">
-                  <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-7 text-emerald-300">
-                    {output}
-                  </pre>
-                </div>
-                {language === "python" && runtimeReady && (
-                  <p className="mt-4 text-xs text-emerald-500">● Python runtime initialized</p>
-                )}
-              </>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <section className="overflow-hidden rounded-xl border border-white/10">
+            <div className="flex items-center justify-between bg-[#17231d] px-4 py-3">
+              <span className="text-sm font-bold">{selected.ext} · {selected.name}</span>
+              <span className="text-xs text-slate-500">Monaco Editor</span>
+            </div>
+            <Editor height="560px" language={editorLanguage} theme="vs-dark"
+              value={code} onChange={v => setCode(v || "")}
+              options={{
+                minimap: { enabled: false }, fontSize: 14,
+                automaticLayout: true, scrollBeyondLastLine: false,
+                wordWrap: "on", padding: { top: 16 }
+              }} />
+            <div className="flex flex-wrap gap-2 border-t border-white/10 bg-[#17231d] p-3">
+              <button onClick={() => askAI("explain")} disabled={aiLoading}
+                className="rounded-lg bg-blue-500/10 px-3 py-2 text-xs text-blue-300">? Explain with AI</button>
+              <button onClick={() => askAI("debug")} disabled={aiLoading}
+                className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-300">?? Debug with AI</button>
+            </div>
+          </section>
+
+          <section className="min-h-[560px] overflow-hidden rounded-xl border border-white/10 bg-[#121d17]">
+            <div className="flex gap-4 border-b border-white/10 bg-[#17231d] px-4 py-3 text-sm font-bold">
+              <span>Output</span><span>Preview</span><span>AI Tutor</span>
+            </div>
+            {preview ? (
+              <iframe title="Code preview" sandbox="allow-scripts"
+                srcDoc={previewDocument} className="h-[560px] w-full bg-white" />
+            ) : (
+              <div className="p-5">
+                <pre className="min-h-40 whitespace-pre-wrap break-words font-mono text-sm leading-7 text-emerald-300">{output}</pre>
+                {error && <pre className="mt-4 whitespace-pre-wrap text-sm text-red-400">{error}</pre>}
+                {aiLoading && <p className="mt-4 text-blue-300">AI Tutor is thinking...</p>}
+                {aiAnswer && <div className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-200">{aiAnswer}</div>}
+                {language === "git" &&
+                  <p className="mt-5 text-xs text-amber-300">Git commands are currently a guided practice simulation, not a real system Git repository.</p>}
+                {language === "ml" &&
+                  <p className="mt-5 text-xs text-slate-400">Python ML starter uses NumPy. Additional libraries can be loaded in Pyodide.</p>}
+              </div>
             )}
-
-            {activeTab === "errors" && (
-              <>
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Execution Errors</span>
-                <div className="mt-5 rounded-xl border border-red-500/10 bg-[#0c1410] p-4">
-                  <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-6 text-red-300">
-                    {error || "No errors detected."}
-                  </pre>
-                </div>
-                {error && (
-                  <button
-                    onClick={() => askAI("debug")}
-                    disabled={aiLoading}
-                    className="mt-4 rounded-lg bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-300 hover:bg-amber-500/20 disabled:opacity-40"
-                  >
-                    🛠 Ask AI to fix this error
-                  </button>
-                )}
-              </>
-            )}
-
-            {activeTab === "ai" && (
-              <>
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Codeverse AI Assistant</span>
-                <div className="mt-5 rounded-xl border border-blue-400/10 bg-[#0c1410] p-4">
-                  {aiLoading ? (
-                    <p className="text-sm text-blue-300">AI Tutor is analysing your code...</p>
-                  ) : aiError ? (
-                    <p className="whitespace-pre-wrap text-sm leading-7 text-red-300">{aiError}</p>
-                  ) : aiAnswer ? (
-                    <div className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-200">
-                      {aiAnswer}
-                    </div>
-                  ) : (
-                    <p className="text-sm leading-7 text-slate-400">
-                      Select Explain with AI to understand your code, or Debug with AI to find and fix programming mistakes.
-                    </p>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
-
-          <div className="border-t border-white/10 p-5">
-            <p className="text-xs font-bold text-slate-300">💡 Learning tip</p>
-            <p className="mt-2 text-xs leading-6 text-slate-500">
-              Experiment with the code, run it, and observe the results. If you get stuck, ask your AI Tutor to explain the code or help you debug it.
-            </p>
-          </div>
-        </aside>
+          </section>
+        </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#17231d] px-5 py-4 text-center text-xs text-slate-500">
-        CODEVERSE · Your personal coding workspace · Learn by building 🌱
+      <footer className="border-t border-white/10 p-5 text-center text-xs text-slate-500">
+        CODEVERSE · Learn by building ??
       </footer>
     </main>
   );
 }
-
